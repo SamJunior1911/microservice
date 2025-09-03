@@ -1,0 +1,87 @@
+version: '3.9'
+
+services:
+  order-service:
+    build: ./orders
+    ports:
+      - "8002:8002"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgres://postgres:12345678@postgres:5432/order_service
+    networks:
+      - backend
+
+  categories-service:
+    build: ./categories
+    ports:
+      - "8007:8007"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/productbe
+    depends_on:
+      - mongo
+    networks:
+      - backend
+
+  product-service:
+    build: ./products
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/productbe
+    depends_on:
+      - mongo
+    networks:
+      - backend
+
+  custommer-service:
+    build: ./custommer
+    ports:
+      - "8006:8006"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/productbe
+    depends_on:
+      - mongo
+    networks:
+      - backend
+
+  payment-service:
+    build: ./payment
+    ports:
+      - "3004:3004"
+    depends_on:
+      - postgres
+    environment:
+      - DATABASE_URL=postgres://postgres:12345678@postgres:5432/payment_service
+    networks:
+      - backend
+
+  mongo:
+    image: mongo:5.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - backend
+
+  postgres:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345678
+      POSTGRES_DB: orders
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+
+volumes:
+  pgdata: {}
+  mongodata: {}
+
+networks:
+  backend:

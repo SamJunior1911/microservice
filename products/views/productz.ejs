@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Danh sách sản phẩm</title>
+</head>
+
+<body>
+    <h1>Danh sách sản phẩm</h1>
+    <ul>
+        <% list_product.forEach(function(product) { %>
+            <li>
+                <a href="/products/<%= product._id %>">
+                    <%= product.name %> - Giá: <%= product.price %> VND
+                </a>
+            </li>
+            <% }) %>
+    </ul>
+</body>
+
+</html>

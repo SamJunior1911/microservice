@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chi tiết sản phẩm</title>
+</head>
+
+<body>
+    <h1>
+        <%= product.name %>
+    </h1>
+    <img src="<%= product.image %>" alt="<%= product.name %>" width="300" />
+    <p>Giá: <%= product.price.toLocaleString('vi-VN') %> VND</p>
+    <p>Mô tả: <%= product.description %>
+    </p>
+</body>
+
+</html>
